@@ -1,7 +1,17 @@
-import { Component, AfterViewInit, inject, input, effect, DestroyRef, Injector, ChangeDetectionStrategy } from '@angular/core';
+import {
+  Component,
+  AfterViewInit,
+  inject,
+  input,
+  effect,
+  DestroyRef,
+  Injector,
+  ChangeDetectionStrategy
+} from '@angular/core';
 import * as L from 'leaflet';
 import { Restaurant } from '../../../shared/models/restaurant';
 import { Router } from '@angular/router';
+
 @Component({
   selector: 'app-restaurant-map',
   imports: [],
@@ -75,7 +85,7 @@ export class RestaurantMapComponent implements AfterViewInit {
       const lat = coords?.[0] != null ? Number(coords[0]) : NaN;
       const lng = coords?.[1] != null ? Number(coords[1]) : NaN;
 
-     if (!resto.id || isNaN(lat) || isNaN(lng)) return;
+      if (!resto.id || isNaN(lat) || isNaN(lng)) return;
       const rating = resto.ratingAvg || 0;
       let iconUrl = 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png';
 
@@ -98,6 +108,13 @@ export class RestaurantMapComponent implements AfterViewInit {
 
       const marker = L.marker([lat, lng], { icon: customIcon });
 
+      const ratingBadgeHtml = resto.ratingAvg
+        ? `<div class="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#EDC87F]/20 text-[#834008] border border-black/10">
+              <span>${resto.ratingAvg.toFixed(1)} ★</span>
+            </div>
+          `
+        : '';
+
       // popup au CLIC
       // marker.bindPopup(`<div></div>`);
       // au survol (hover)
@@ -105,9 +122,7 @@ export class RestaurantMapComponent implements AfterViewInit {
         <div class="p-3 bg-white border-2 border-black rounded-2xl shadow-none">
           <h3 class="font-bold text-sm text-black m-0">${resto.name}</h3>
           <p class="text-xs text-[#834008] m-0 mt-1">${resto.address || ''}</p>
-          <div class="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#EDC87F]/20 text-[#834008] border border-black/10">
-            <span>${resto.ratingAvg ? resto.ratingAvg.toFixed(1) + " ★" : 'N/A'} </span>
-          </div>
+          ${ratingBadgeHtml}
         </div>
         `, { permanent: false, direction: 'top', offset: [0, -25] })
 

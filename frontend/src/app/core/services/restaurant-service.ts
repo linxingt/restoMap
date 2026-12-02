@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { map, Observable } from 'rxjs';
+import { map, Observable, shareReplay } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { Restaurant } from '../../shared/models/restaurant';
 import { RestaurantFilter } from './restaurant-filter-service';
@@ -35,6 +35,7 @@ export interface FavoriteResponse {
 export class RestaurantService {
   private http = inject(HttpClient);
   private apiUrl = `${environment.apiUrl}/restaurants`;
+  private cuisineTypesCache$?: Observable<string[]>;
 
   getApprovedRestaurants(filters: RestaurantFilterParams): Observable<PageResponse<Restaurant>> {
     let params = new HttpParams()
@@ -63,7 +64,16 @@ export class RestaurantService {
   }
 
   getAllCuisineTypes(): Observable<string[]> {
-    return this.http.get<string[]>(`${this.apiUrl}/cuisines`);
+    if (!this.cuisineTypesCache$) {
+      this.cuisineTypesCache$ = this.http
+        .get<string[]>(`${this.apiUrl}/cuisines`)
+        .pipe(shareReplay({ bufferSize: 1, refCount: true }));
+    }
+    return this.cuisineTypesCache$;
+  }
+
+  invalidateCuisineTypesCache(): void {
+    this.cuisineTypesCache$ = undefined;
   }
 
   getRestaurantById(id: string): Observable<Restaurant> {
@@ -84,14 +94,17 @@ export class RestaurantService {
   }
 
   createRestaurant(resto: Partial<Restaurant>): Observable<Restaurant> {
+    this.invalidateCuisineTypesCache();
     return this.http.post<Restaurant>(this.apiUrl, resto);
   }
 
   createManyRestaurants(restos: Partial<Restaurant>[]): Observable<Restaurant[]> {
+    this.invalidateCuisineTypesCache();
     return this.http.post<Restaurant[]>(`${this.apiUrl}/many`, restos);
   }
 
   updateRestaurant(id: string, resto: Partial<Restaurant>): Observable<Restaurant> {
+    this.invalidateCuisineTypesCache();
     return this.http.put<Restaurant>(`${this.apiUrl}/${id}`, resto);
   }
 }

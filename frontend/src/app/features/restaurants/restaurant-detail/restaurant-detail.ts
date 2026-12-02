@@ -10,10 +10,10 @@ import { RestaurantMapComponent } from '../restaurant-map/restaurant-map.compone
 import { CuisineTagComponent } from '../../../shared/components/cuisine-tag/cuisine-tag.component';
 import { RatingBadgeComponent } from '../../../shared/components/rating-badge/rating-badge.component';
 import { CommentFormComponent } from '../comment-form/comment-form.component';
-import { LucideMapPinCheckInside, LucideHeart, LucideHeartOff, LucideMapPinOff } from '@lucide/angular';
+import { LucideFlag, LucideHeart, LucideHeartOff, LucideFlagOff } from '@lucide/angular';
 @Component({
   selector: 'app-restaurant-detail',
-  imports: [DecimalPipe, DatePipe, LucideMapPinCheckInside, LucideHeart, LucideHeartOff, LucideMapPinOff, CurrencyPipe, RestaurantMapComponent, CuisineTagComponent, RatingBadgeComponent, CommentFormComponent],
+  imports: [DecimalPipe, DatePipe, LucideFlag, LucideHeart, LucideHeartOff, LucideFlagOff, CurrencyPipe, RestaurantMapComponent, CuisineTagComponent, RatingBadgeComponent, CommentFormComponent],
   templateUrl: './restaurant-detail.html',
 })
 export class RestaurantDetail {

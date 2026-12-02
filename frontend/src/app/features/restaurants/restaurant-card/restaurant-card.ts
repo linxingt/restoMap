@@ -6,10 +6,10 @@ import { Router } from '@angular/router';
 import { buildGoogleSearchUrl } from '../../../shared/utils/link.utils';
 import { RatingBadgeComponent } from '../../../shared/components/rating-badge/rating-badge.component';
 import { CuisineTagComponent } from '../../../shared/components/cuisine-tag/cuisine-tag.component';
-import { LucideMapPinCheckInside, LucideBanknoteCheck   } from '@lucide/angular';
+import { LucideFlag, LucideReceiptText } from '@lucide/angular';
 @Component({
   selector: 'app-restaurant-card',
-  imports: [DatePipe, LucideMapPinCheckInside, LucideBanknoteCheck , PostalCodePipe, RatingBadgeComponent, CuisineTagComponent],
+  imports: [DatePipe, LucideFlag, LucideReceiptText, PostalCodePipe, RatingBadgeComponent, CuisineTagComponent],
   templateUrl: './restaurant-card.html',
 })
 export class RestaurantCard {

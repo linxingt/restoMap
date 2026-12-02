@@ -18,7 +18,8 @@ import org.xbill.DNS.Record;
 import org.xbill.DNS.Type;
 
 import java.security.SecureRandom;
-import java.util.Date;
+import java.time.Duration;
+import java.time.Instant;
 
 @Service
 public class AuthService {
@@ -64,14 +65,15 @@ public class AuthService {
             throw new BadCredentialsException("Mot de passe incorrect");
         }
 
-        if (user.getLockoutUntil() != null && new Date().before(user.getLockoutUntil())) {
-            long minutesLeft = (user.getLockoutUntil().getTime() - System.currentTimeMillis()) / (1000 * 60);
+        Instant now = Instant.now();
+        if (user.getLockoutUntil() != null && now.isBefore(user.getLockoutUntil())) {
+            long minutesLeft = Duration.between(now, user.getLockoutUntil()).toMinutes();
             throw new AccountBlockedException("Compte temporairement bloqué. Veuillez réessayer dans " + (minutesLeft + 1) + " minute(s).");
         }
 
         boolean needsVerification = true;
         if (user.getLastVerifiedAt() != null) {
-            long hoursElapsed = (System.currentTimeMillis() - user.getLastVerifiedAt().getTime()) / (1000 * 60 * 60);
+            long hoursElapsed = Duration.between(user.getLastVerifiedAt(), now).toHours();
             if (hoursElapsed < 24) {
                 needsVerification = false;
             }
@@ -114,12 +116,12 @@ public class AuthService {
                 freezeTimeMillis = 60 * 60 * 1000L;
                 durationMessage = "1 heure";
             }
-            user.setLockoutUntil(new Date(System.currentTimeMillis() + freezeTimeMillis));
+            user.setLockoutUntil(Instant.now().plusMillis(freezeTimeMillis));
             userRepository.save(user);
             throw new BadCredentialsException("Code incorrect. Vous pourrez demander un nouveau code de vérification dans " + durationMessage + " suite à cet échec.");
         }
 
-        user.setLastVerifiedAt(new Date());
+        user.setLastVerifiedAt(Instant.now());
         user.setVerificationCode(null);
         user.setVerificationFailedAttempts(0);
         user.setLockoutUntil(null);

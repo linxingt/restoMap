@@ -3,7 +3,8 @@ package com.restomap.backend.comment.entity;
 import com.restomap.backend.restaurant.entity.Restaurant;
 import com.restomap.backend.user.entity.User;
 import jakarta.persistence.*;
-import java.util.Date;
+
+import java.time.Instant;
 
 @Entity
 @Table(name = "comments")
@@ -24,7 +25,7 @@ public class Comment {
     private String content;
     private Double rating;
     private Double pricePerPerson;
-    private Date createdAt;
+    private Instant createdAt;
 
     public Comment() {}
 
@@ -39,7 +40,7 @@ public class Comment {
 
     @PrePersist
     protected void onCreate() {
-        this.createdAt = new Date();
+        this.createdAt = Instant.now();
     }
 
     public String getId() { return id; }
@@ -56,6 +57,6 @@ public class Comment {
     public void setRating(Double rating) { this.rating = rating; }
     public Double getPricePerPerson() { return pricePerPerson; }
     public void setPricePerPerson(Double pricePerPerson) { this.pricePerPerson = pricePerPerson; }
-    public Date getCreatedAt() { return createdAt; }
-    public void setCreatedAt(Date createdAt) { this.createdAt = createdAt; }
+    public Instant getCreatedAt() { return createdAt; }
+    public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
 }

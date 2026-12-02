@@ -4,10 +4,10 @@ import { CommentService } from '../../../core/services/comment-service';
 import { AuthService } from '../../../core/services/auth-service';
 import { AuthModalService } from '../../../core/services/auth-modal-service';
 import { Comment } from '../../../shared/models/comment';
-import { LucideThumbsUp,LucideThumbsDown } from '@lucide/angular';
+import { LucideThumbsUp, LucideThumbsDown } from '@lucide/angular';
 @Component({
   selector: 'app-comment-form',
-  imports: [ReactiveFormsModule, LucideThumbsUp, LucideThumbsDown ],
+  imports: [ReactiveFormsModule, LucideThumbsUp, LucideThumbsDown],
   templateUrl: './comment-form.component.html',
 })
 export class CommentFormComponent {
@@ -21,10 +21,23 @@ export class CommentFormComponent {
 
   hoveredStar = signal<number | null>(null);
   isSubmitting = signal(false);
-  availableTags = ['Service rapide', 'Romantique', 'Bon rapport Q/P', 'Options véganes', 'En famille'];
+  tagGroups = [
+    {
+      label: 'Service & accueil',
+      tags: ['Service rapide', 'Bon service', 'Patron généreux'],
+    },
+    {
+      label: 'Ambiance & lieu',
+      tags: ['Romantique', 'Petit espace', 'Grand espace', 'Plutôt à emporter'],
+    },
+    {
+      label: 'Budget & carte',
+      tags: ['Bon rapport Q/P', 'Gastronomique', 'Options véganes'],
+    },
+  ];
 
   commentForm = this.fb.group({
-    rating: [5, [Validators.required, Validators.min(1), Validators.max(5)]],
+    rating: [5, [Validators.required, Validators.min(0.5), Validators.max(5)]],
     pricePerPerson: [<number | null>null, [Validators.min(0)]],
     isGood: [true, [Validators.required]],
     content: ['', [Validators.maxLength(500)]],
@@ -39,13 +52,21 @@ export class CommentFormComponent {
     return this.commentForm.controls.content.value.length;
   }
 
-  setRating(rating: number): void {
-    this.commentForm.controls.rating.setValue(rating);
+  isHalfStar(star: number): boolean {
+    const val = this.activeRating;
+    return val >= star - 0.5 && val < star;
   }
 
-  toggleIsGood(): void {
-    const current = this.commentForm.controls.isGood.value;
-    this.commentForm.controls.isGood.setValue(!current);
+  getStarSymbol(star: number): string {
+    const val = this.activeRating;
+    if (val >= star) {
+      return '★';
+    }
+    return '☆';
+  }
+
+  setRating(rating: number): void {
+    this.commentForm.controls.rating.setValue(rating);
   }
 
   isTagSelected(tag: string): boolean {
@@ -77,7 +98,8 @@ export class CommentFormComponent {
 
     let finalContent = formValues.content.trim();
     if (formValues.selectedTags.length > 0) {
-      finalContent += (finalContent ? '\n\n' : '') + `Point(s) fort(s) : ${formValues.selectedTags.join(', ')}`;
+      const label = formValues.selectedTags.length > 1 ? 'Points forts' : 'Point fort';
+      finalContent += (finalContent ? '\n\n' : '') + `${label} : ${formValues.selectedTags.join(', ')}`;
     }
 
     const payload: Partial<Comment> = {

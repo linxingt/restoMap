@@ -35,8 +35,7 @@ class RestaurantController {
             Authentication authentication
     ) {
         String email = authentication != null ? authentication.getName() : null;
-        var resultPage = restaurantService.getApprovedRestaurants(
-                search, cuisineTypes, minPrice, maxPrice, ratings, page, size, sort, email);
+        var resultPage = restaurantService.getApprovedRestaurants(search, cuisineTypes, minPrice, maxPrice, ratings, page, size, sort, email);
         return PageResponse.of(resultPage);
     }
 
@@ -69,15 +68,15 @@ class RestaurantController {
     @PutMapping("/{id}")
     public RestaurantCardDTO updateRestaurant(
             @PathVariable String id,
-            @RequestBody RestaurantDetailDTO dto
+            @RequestBody RestaurantDetailDTO dto,
+            Authentication authentication
     ) {
-        return restaurantService.updateRestaurant(id, dto);
+        String email = authentication != null ? authentication.getName() : null;
+        return restaurantService.updateRestaurant(id, dto, email);
     }
 
     @PostMapping
-    public RestaurantCardDTO createRestaurant(
-            @RequestBody RestaurantDetailDTO dto
-    ) {
+    public RestaurantCardDTO createRestaurant(@RequestBody RestaurantDetailDTO dto) {
         return restaurantService.createRestaurant(dto);
     }
 

@@ -2,6 +2,7 @@ package com.restomap.backend.restaurant.dto;
 
 import com.restomap.backend.restaurant.entity.Restaurant;
 
+import java.time.Instant;
 import java.util.*;
 
 public record RestaurantCardDTO(
@@ -13,7 +14,7 @@ public record RestaurantCardDTO(
         Set<String> cuisineTypes,
         Double pricePerPersonAvg,
         Double ratingAvg,
-        Date updatedAt,
+        Instant updatedAt,
         Integer visitorsCount,
         boolean isFavorite,
         boolean isVisited
@@ -34,7 +35,7 @@ public record RestaurantCardDTO(
                 r.getCuisineTypes() != null ? r.getCuisineTypes() : Set.of(),
                 r.getPricePerPersonAvg(),
                 r.getRatingAvg(),
-                (r.getLastCommentAt() == null || r.getUpdatedAt().after(r.getLastCommentAt()))?
+                (r.getLastCommentAt() == null || (r.getUpdatedAt() != null && r.getUpdatedAt().isAfter(r.getLastCommentAt())))?
                         r.getUpdatedAt():r.getLastCommentAt(),
                 visitors,
                 isFavorite,

@@ -3,7 +3,7 @@ package com.restomap.backend.restaurant.dto;
 import com.restomap.backend.comment.dto.CommentDTO;
 import com.restomap.backend.restaurant.entity.Restaurant;
 
-import java.util.Date;
+import java.time.Instant;
 import java.util.List;
 import java.util.Set;
 
@@ -17,8 +17,8 @@ public record RestaurantDetailDTO(
         Double pricePerPersonAvg,
         Double ratingAvg,
         Boolean approved,
-        Date updatedAt,
-        Date lastCommentAt,
+        Instant updatedAt,
+        Instant lastCommentAt,
         Integer visitorsCount,
         Integer favoritesCount,
         Double isGoodRatio,

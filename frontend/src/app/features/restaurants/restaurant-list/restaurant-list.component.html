@@ -27,7 +27,7 @@
       </button>
 
       <span class="font-bold text-[#834008] text-sm">
-        Page {{ currentPage() + 1 }} / {{ totalPages() }}
+        <span class="hidden sm:inline-block">Page </span>{{ currentPage() + 1 }} / {{ totalPages() }}
       </span>
 
       <button (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() + 1 >= totalPages()"

@@ -2,7 +2,7 @@ package com.restomap.backend.comment.dto;
 
 import com.restomap.backend.comment.entity.Comment;
 
-import java.util.Date;
+import java.time.Instant;
 
 public record CommentDTO(
         String id,
@@ -11,7 +11,7 @@ public record CommentDTO(
         String content,
         Double rating,
         Double pricePerPerson,
-        Date createdAt
+        Instant createdAt
 ) {
     public static CommentDTO fromEntity(Comment c) {
         if (c == null) return null;

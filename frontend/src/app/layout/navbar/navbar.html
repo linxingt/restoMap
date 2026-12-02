@@ -1,19 +1,19 @@
 <nav class="bg-white border-b-2 border-black fixed top-0 left-0 w-full z-50">
-    <div class="max-w-7xl mx-auto px-6 h-16 flex justify-between items-center">
-        <a routerLink="/" class="flex items-center gap-3">
-            <img src="https://i.imgur.com/6Jy8pNd.png" alt="Logo" class="h-8 w-auto">
-            <span class="text-xl font-bold text-black tracking-tight">Rest'oh <span
+    <div class="max-w-7xl mx-auto px-6 h-16 flex justify-between items-center gap-2">
+        <a routerLink="/" class="flex items-center gap-3 shrink-0">
+            <img src="https://i.imgur.com/6Jy8pNd.png" alt="Logo" class="h-8 w-auto shrink-0">
+            <span class="hidden sm:inline text-xl font-bold text-black tracking-tight whitespace-nowrap">Rest'oh <span
                     class="text-yellow-700">S</span>hare</span>
         </a>
 
-        <div class="flex items-center gap-8">
+        <div class="flex items-center gap-3 sm:gap-8 shrink-0">
             <a routerLink="/contact" routerLinkActive="text-[#834008]" [routerLinkActiveOptions]="{exact: true}"
                 class="text-black font-bold hover:text-[#834008] transition-colors">
                 Contact
             </a>
             <a routerLink="/questions" routerLinkActive="text-[#834008]"
                 class="text-black font-bold hover:text-[#834008] transition-colors">
-                Questions ?
+                Questions <span class="hidden sm:inline-block">?</span>
             </a>
 
             <div class="relative">
@@ -31,7 +31,7 @@
                 </button>
 
                 @if (isDropdownOpen()) {
-                <div class="absolute right-0 mt-3 w-64 bg-white border-2 border-black rounded-2xl p-2 z-50">
+                <div class="absolute right-0 mt-3 w-64 bg-white border-2 border-t-0 border-black rounded-b-2xl p-2 z-50">
                     @if (authService.isLoggedIn()) {
                     <div class="px-3 py-2 mb-2 bg-gray-100 rounded-xl">
                         <p class="text-xs font-bold text-gray-500 uppercase tracking-widest">{{authService.getUsername()}}</p>
